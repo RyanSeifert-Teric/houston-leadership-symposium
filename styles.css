@@ -884,6 +884,11 @@ dd {
   max-height: 72px;
 }
 
+.profile-logo-extra-wide {
+  max-width: 210px;
+  max-height: 86px;
+}
+
 .profile-logo-frame {
   display: inline-flex;
   align-items: center;
