@@ -860,6 +860,18 @@ dd {
     #f7fbfd;
 }
 
+.profile-media-single {
+  display: block;
+}
+
+.profile-media-single img {
+  display: block;
+  width: 148px;
+  height: 148px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
 .profile-logo {
   display: block;
   max-width: 76px;
