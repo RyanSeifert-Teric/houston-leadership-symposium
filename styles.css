@@ -430,6 +430,14 @@ dd {
   background: #80b9d7;
 }
 
+.event-points.light li {
+  color: var(--ink);
+}
+
+.event-points.light li::before {
+  background: var(--blue);
+}
+
 .event-card {
   padding: 30px;
   background: rgba(255, 255, 255, 0.1);
@@ -595,6 +603,154 @@ dd {
   margin-bottom: 0;
 }
 
+.event-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: clamp(28px, 5vw, 72px);
+  align-items: end;
+  padding: clamp(72px, 9vw, 126px) clamp(20px, 5vw, 72px);
+  background:
+    linear-gradient(135deg, rgba(238, 245, 249, 0.96), rgba(213, 230, 241, 0.94)),
+    var(--paper);
+}
+
+.event-hero-copy h1 {
+  max-width: 860px;
+}
+
+.event-quick-card {
+  padding: 28px;
+  border: 1px solid rgba(31, 95, 139, 0.16);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.76);
+  box-shadow: var(--shadow);
+}
+
+.event-page-section {
+  background: var(--white);
+}
+
+.event-page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.58fr) minmax(280px, 0.42fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+}
+
+.event-page-detail h2 {
+  max-width: 760px;
+}
+
+.flyer-preview {
+  overflow: hidden;
+  border: 1px solid rgba(31, 95, 139, 0.16);
+  border-radius: 8px;
+  background: #f7fbfd;
+  box-shadow: var(--shadow);
+}
+
+.flyer-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.panel-section {
+  background: #eef2f1;
+}
+
+.panel-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.panel-card {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  min-height: 360px;
+  padding: 18px;
+  border: 1px solid rgba(31, 95, 139, 0.12);
+  border-radius: 8px;
+  background: var(--white);
+  box-shadow: 0 16px 38px rgba(31, 63, 89, 0.08);
+}
+
+.panel-card.moderator {
+  background: var(--blue-dark);
+  color: var(--white);
+}
+
+.panel-card img {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid rgba(31, 95, 139, 0.16);
+}
+
+.panel-card span {
+  color: var(--brass-dark);
+  font-size: 11px;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.panel-card.moderator span {
+  color: #e5bd78;
+}
+
+.panel-card h3 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.panel-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.panel-card.moderator p,
+.panel-card.moderator .profile-company {
+  color: rgba(255, 255, 255, 0.76) !important;
+}
+
+.sponsor-section {
+  display: grid;
+  grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+  background: var(--white);
+}
+
+.sponsor-logo-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.sponsor-logo-row img,
+.sponsor-logo-row span {
+  display: grid;
+  place-items: center;
+  min-height: 82px;
+  padding: 18px;
+  border: 1px solid rgba(31, 95, 139, 0.14);
+  border-radius: 6px;
+  background: #f7fbfd;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 760;
+  text-align: center;
+}
+
+.sponsor-logo-row img {
+  width: 100%;
+  object-fit: contain;
+}
+
 .archive {
   display: grid;
   grid-template-columns: 0.6fr 0.4fr;
@@ -711,6 +867,26 @@ dd {
   object-fit: contain;
 }
 
+.profile-logo-wide {
+  max-width: 150px;
+  max-height: 72px;
+}
+
+.profile-logo-frame {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 168px);
+  min-height: 74px;
+  padding: 10px 14px;
+  border: 1px solid rgba(31, 95, 139, 0.22);
+  border-radius: 5px;
+  background:
+    linear-gradient(135deg, rgba(221, 231, 238, 0.98), rgba(232, 239, 244, 0.98)),
+    #e8eff4;
+  box-shadow: 0 8px 18px rgba(31, 63, 89, 0.06);
+}
+
 .profile-avatar {
   display: grid;
   place-items: center;
@@ -766,7 +942,7 @@ dd {
 
 .profile-links {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   gap: 8px;
   align-items: center;
   margin-top: 6px;
@@ -849,6 +1025,9 @@ dd {
   .hero,
   .split,
   .image-split,
+  .event-hero,
+  .event-page-grid,
+  .sponsor-section,
   .profile-hero,
   .event-layout,
   .archive,
@@ -870,7 +1049,8 @@ dd {
   .proof-strip,
   .topic-grid,
   .value-grid,
-  .profile-grid {
+  .profile-grid,
+  .panel-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -915,6 +1095,8 @@ dd {
   .proof-strip,
   .topic-grid,
   .value-grid,
+  .panel-grid,
+  .sponsor-logo-row,
   .profile-grid,
   .request-form {
     grid-template-columns: 1fr;

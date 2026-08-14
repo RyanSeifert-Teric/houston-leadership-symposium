@@ -1,11 +1,12 @@
-# Houston Leadership Symposium Mockup
+# Houston Leadership Symposium
 
-Static mockup for Houston Leadership Symposium.
+Static website for the Houston Leadership Symposium temporary launch.
 
 ## Pages
 
-- `index.html` - homepage mockup
-- `profiles.html` - membership profile mockup
+- `index.html` - homepage
+- `event-ai-rollout.html` - upcoming AI symposium details
+- `profiles.html` - member and advisor profiles
 
 ## Local Preview
 
@@ -22,6 +23,5 @@ This is intentionally static HTML/CSS/assets so it can deploy directly on Vercel
 Temporary target domain requested:
 
 ```text
-hls.tarictechnology.com
+hls.terictechnology.com
 ```
-
