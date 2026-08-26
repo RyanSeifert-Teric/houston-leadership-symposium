@@ -3,18 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Houston Leadership Symposium</title>
+    <title>Houston Executive Exchange</title>
     <meta
       name="description"
-      content="Executive education symposiums for Houston C-suite leaders, business owners, and senior decision-makers."
+      content="Executive education and relationship-driven exchange for Houston C-suite leaders, business owners, and senior decision-makers."
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <header class="site-header" aria-label="Primary navigation">
-      <a class="brand" href="#top" aria-label="Houston Leadership Symposium home">
-        <span class="brand-mark">HLS</span>
-        <span class="brand-text">Houston Leadership Symposium</span>
+      <a class="brand" href="#top" aria-label="Houston Executive Exchange home">
+        <span class="brand-mark">HXE</span>
+        <span class="brand-text">Houston Executive Exchange</span>
       </a>
       <nav class="nav-links" aria-label="Page sections">
         <a href="index.html">About</a>
@@ -31,7 +31,7 @@
           <p class="eyebrow">Executive education and relationship building in Houston</p>
           <h1>Private conversations for leaders building what comes next.</h1>
           <p class="hero-subtitle">
-            Houston Leadership Symposium brings educational detail and trusted relationships to help company leaders navigate quickly changing waters smoothly.
+            Houston Executive Exchange brings educational detail and trusted relationships to help company leaders navigate quickly changing waters smoothly.
           </p>
           <div class="hero-actions" aria-label="Primary calls to action">
             <a class="button primary" href="event-ai-rollout.html">View Upcoming Symposium</a>
@@ -194,14 +194,22 @@
             If you were invited by a host or member, use this section to request RSVP details for the next symposium. Some programs may open limited registration depending on venue and topic.
           </p>
         </div>
-        <form class="request-form">
+        <form class="request-form" id="rsvp-form">
+          <label class="honeypot" aria-hidden="true">
+            Website
+            <input type="text" name="website" tabindex="-1" autocomplete="off" />
+          </label>
           <label>
             Name
-            <input type="text" name="name" placeholder="Full name" />
+            <input type="text" name="name" placeholder="Full name" required />
           </label>
           <label>
             Company
             <input type="text" name="company" placeholder="Company or organization" />
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" placeholder="Email address" required />
           </label>
           <label>
             Role
@@ -215,14 +223,104 @@
             Interest
             <textarea name="interest" rows="4" placeholder="Topic interest or reason for attending"></textarea>
           </label>
-          <button type="button">Submit RSVP Interest</button>
+          <button type="submit">Submit RSVP Interest</button>
+          <p class="form-status" id="rsvp-status" aria-live="polite"></p>
         </form>
       </section>
     </main>
 
+    <div class="modal-backdrop" id="rsvp-modal" hidden>
+      <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="rsvp-modal-title">
+        <button class="modal-close" type="button" aria-label="Close confirmation">&times;</button>
+        <p class="section-kicker">RSVP submitted</p>
+        <h2 id="rsvp-modal-title">You are registered.</h2>
+        <p>
+          A confirmation email is on its way with the event details. We are excited to see you there.
+        </p>
+      </div>
+    </div>
+
     <footer class="site-footer">
-      <span>Houston Leadership Symposium</span>
-      <span>Executive education for Houston business leaders.</span>
+      <span>Houston Executive Exchange</span>
+      <span>Where Houston's leaders connect, learn, and exchange ideas.</span>
     </footer>
+    <script>
+      const rsvpForm = document.querySelector("#rsvp-form");
+      const rsvpStatus = document.querySelector("#rsvp-status");
+      const rsvpModal = document.querySelector("#rsvp-modal");
+      const modalClose = document.querySelector(".modal-close");
+
+      const showModal = () => {
+        if (rsvpModal) {
+          rsvpModal.hidden = false;
+        }
+      };
+
+      const hideModal = () => {
+        if (rsvpModal) {
+          rsvpModal.hidden = true;
+        }
+      };
+
+      modalClose?.addEventListener("click", hideModal);
+      rsvpModal?.addEventListener("click", (event) => {
+        if (event.target === rsvpModal) {
+          hideModal();
+        }
+      });
+
+      if (rsvpForm) {
+        rsvpForm.addEventListener("submit", async (event) => {
+          event.preventDefault();
+
+          const formData = new FormData(rsvpForm);
+          const name = String(formData.get("name") || "").trim();
+          const email = String(formData.get("email") || "").trim();
+
+          if (!name || !email) {
+            rsvpStatus.textContent = "Please include your name and email.";
+            return;
+          }
+
+          const submitButton = rsvpForm.querySelector("button[type='submit']");
+          submitButton.disabled = true;
+          submitButton.textContent = "Submitting...";
+          rsvpStatus.textContent = "Submitting your RSVP...";
+
+          try {
+            const response = await fetch("/api/rsvp", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                name,
+                email,
+                company: String(formData.get("company") || "").trim(),
+                role: String(formData.get("role") || "").trim(),
+                invitedBy: String(formData.get("invited-by") || "").trim(),
+                interest: String(formData.get("interest") || "").trim(),
+                website: String(formData.get("website") || "").trim(),
+              }),
+            });
+
+            const result = await response.json().catch(() => ({}));
+
+            if (!response.ok || !result.ok) {
+              throw new Error(result.error || "RSVP submission failed.");
+            }
+
+            rsvpForm.reset();
+            rsvpStatus.textContent = "RSVP submitted. A confirmation email has been sent.";
+            showModal();
+          } catch (error) {
+            rsvpStatus.textContent = error.message || "RSVP could not be submitted. Please try again.";
+          } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = "Submit RSVP Interest";
+          }
+        });
+      }
+    </script>
   </body>
 </html>
