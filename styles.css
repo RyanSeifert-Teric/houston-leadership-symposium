@@ -916,6 +916,26 @@ dd {
   font-weight: 850;
 }
 
+.profile-avatar-large {
+  width: 148px;
+  height: 148px;
+  margin-bottom: 0;
+  border-color: rgba(31, 95, 139, 0.22);
+  background:
+    linear-gradient(135deg, rgba(238, 245, 249, 0.95), rgba(247, 251, 253, 0.95)),
+    #f7fbfd;
+  color: var(--blue-dark);
+  font-size: 32px;
+}
+
+.profile-logo-text {
+  color: var(--blue-dark);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 26px;
+  font-weight: 700;
+  text-align: center;
+}
+
 .profile-card span {
   color: var(--brass-dark);
   font-size: 12px;
@@ -1018,6 +1038,82 @@ dd {
 
 .request-form textarea {
   resize: vertical;
+}
+
+.request-form button:disabled {
+  cursor: progress;
+  opacity: 0.72;
+}
+
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form-status {
+  grid-column: 1 / -1;
+  min-height: 20px;
+  margin: -6px 0 0;
+  color: var(--muted);
+  font-size: 13px !important;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(23, 32, 39, 0.52);
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-panel {
+  position: relative;
+  width: min(100%, 460px);
+  padding: 34px;
+  border: 1px solid rgba(31, 95, 139, 0.18);
+  border-radius: 8px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.modal-panel h2 {
+  margin-bottom: 12px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 38px;
+  line-height: 1.05;
+  font-weight: 500;
+}
+
+.modal-panel p:last-child {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(31, 95, 139, 0.16);
+  border-radius: 4px;
+  background: #f7fbfd;
+  color: var(--ink);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
 }
 
 .site-footer {
