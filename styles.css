@@ -1257,6 +1257,21 @@ dd {
   margin: 32px 0 48px;
 }
 .takeaway-grid h3 { font-size: 24px; }
+.panel-contact { font-weight: 700; text-decoration: underline; margin-top: 12px; }
+.panel-card h3 a:hover { text-decoration: underline; }
+.profile-card[id] { scroll-margin-top: 110px; }
+.profile-card:target { outline: 3px solid var(--steel); outline-offset: 4px; }
+#checklist { padding-bottom: 36px; }
+#photos { padding-top: 36px; }
+.photo-gallery { columns: 3; column-gap: 20px; }
+.photo-gallery figure { margin: 0 0 20px; break-inside: avoid; }
+.photo-gallery img { display: block; width: 100%; height: auto; }
+.checklist-form { max-width: 760px; margin-top: 24px; }
+.checklist-form label { display: block; font-weight: 700; margin-bottom: 8px; }
+.checklist-fields { display: flex; gap: 12px; }
+.checklist-fields input { flex: 1; min-width: 0; border: 1px solid var(--line); padding: 12px; border-radius: 4px; font: inherit; }
+.checklist-note { font-size: 14px; color: var(--muted); margin-top: 12px; }
+.checklist-form button:disabled { opacity: .6; cursor: wait; }
 #photos .event-page-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 #photos figcaption { margin-top: 12px; color: var(--muted); }
 .event-listing {
@@ -1272,5 +1287,7 @@ dd {
   header.site-header { display: flex; flex-wrap: wrap; gap: 18px; }
   header .nav-links { display: flex; flex-basis: 100%; flex-wrap: wrap; gap: 24px; }
   .takeaway-grid, .event-listing { grid-template-columns: 1fr; }
+  .photo-gallery { columns: 2; }
+  .checklist-fields { flex-direction: column; }
   #photos .event-page-grid { grid-template-columns: 1fr; }
 }

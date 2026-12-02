@@ -97,10 +97,10 @@
           <article class="panel-card">
             <img src="assets/ryan-seifert-headshot.jpg" alt="Ryan Seifert" />
             <span>AI adoption / technology</span>
-            <h3>Ryan Seifert</h3>
+            <h3><a href="profiles.html#ryan-seifert">Ryan Seifert</a></h3>
             <p class="profile-company">CEO | Teric Technology</p>
             <p>AI workflows, adoption strategy, automation, and practical guardrails for business teams.</p>
-          </article>
+          <a class="panel-contact" href="profiles.html#ryan-seifert">Contact Ryan</a></article>
 
           <article class="panel-card">
             <img src="assets/chad-hiatt-headshot.png" alt="Chad Hiatt" />
@@ -113,18 +113,18 @@
           <article class="panel-card">
             <img src="assets/andrew-pearce-headshot.png" alt="Andrew Pearce" />
             <span>Legal / AI policy</span>
-            <h3>Andrew Pearce</h3>
+            <h3><a href="profiles.html#andrew-pearce">Andrew Pearce</a></h3>
             <p class="profile-company">BoyarMiller</p>
             <p>Legal risk, AI policy, vendor terms, confidential data, and liability.</p>
-          </article>
+          <a class="panel-contact" href="profiles.html#andrew-pearce">Contact Andrew</a></article>
 
           <article class="panel-card moderator">
             <img src="assets/bill-bradshaw-headshot.jpg" alt="Bill Bradshaw" />
             <span>Moderator</span>
-            <h3>Bill Bradshaw</h3>
+            <h3><a href="profiles.html#bill-bradshaw">Bill Bradshaw</a></h3>
             <p class="profile-company">Management Resources</p>
             <p>Guiding the discussion toward clear examples, leader-level questions, and useful takeaways.</p>
-          </article>
+          <a class="panel-contact" href="profiles.html#bill-bradshaw">Contact Bill</a></article>
         </div>
       </section>
 
@@ -140,15 +140,25 @@
         <div class="section-kicker">Take it back to your team</div>
         <h2>Your Next Steps With AI</h2>
         <p>The panel's practical 30-day checklist brings together business adoption, legal and policy, and security readiness from Ryan Seifert, Andrew Pearce, and Chad Hiatt.</p>
-        <a class="button primary" href="assets/hxe-your-next-steps-with-ai.pdf" download="HXE - Your Next Steps With AI.pdf">Download the AI Checklist (PDF)</a>
+        <form id="checklist-form" class="checklist-form">
+          <label for="checklist-email">Email address</label>
+          <div class="checklist-fields"><input id="checklist-email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@company.com"><button class="button primary" type="submit">Email me the checklist</button></div>
+          <label class="honeypot" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+          <p class="checklist-note">We'll use your email to send this PDF. This does not register you for an event or subscribe you to marketing emails.</p>
+          <p id="checklist-status" role="status" aria-live="polite"></p>
+        </form>
       </section>
 
       <section class="section event-page-section" id="photos">
         <div class="section-kicker">From the room</div>
         <h2>Practical questions. Shared perspectives.</h2>
-        <div class="event-page-grid">
+        <div class="photo-gallery">
           <figure style="margin:0"><img src="assets/hxe-september-adam-photo-1.jpg" alt="Panel discussion and audience at the September HXE symposium" loading="lazy" style="display:block;width:100%;height:auto" /><figcaption>AI transformation: discovery, integration, amplification, and transformation.</figcaption></figure>
-          <figure style="margin:0"><img src="assets/hxe-september-adam-photo-2.jpg" alt="September HXE symposium at BoyarMiller" loading="lazy" style="display:block;width:100%;height:auto" /><figcaption>Photos shared by Adam Hays.</figcaption></figure>
+          <figure style="margin:0"><img src="assets/hxe-september-adam-photo-2.jpg" alt="September HXE symposium at BoyarMiller" loading="lazy" style="display:block;width:100%;height:auto" /></figure>
+          <figure><a href="assets/hxe-september-room-2.jpg" target="_blank" rel="noopener"><img src="assets/hxe-september-room-2.jpg" alt="Audience and panel during the AI transformation discussion" loading="lazy"></a></figure>
+          <figure><a href="assets/hxe-september-room-5.jpg" target="_blank" rel="noopener"><img src="assets/hxe-september-room-5.jpg" alt="Panelists and attendees discussing AI rollout" loading="lazy"></a></figure>
+          <figure><a href="assets/hxe-september-room-6.jpg" target="_blank" rel="noopener"><img src="assets/hxe-september-room-6.jpg" alt="Executive panel at the September symposium" loading="lazy"></a></figure>
+          <figure><a href="assets/hxe-september-room-7.jpg" target="_blank" rel="noopener"><img src="assets/hxe-september-room-7.jpg" alt="Ryan presenting the AI transformation stages" loading="lazy"></a></figure>
         </div>
       </section>
 
@@ -171,5 +181,6 @@
       <span>Houston Executive Exchange</span>
       <span>Where Houston's leaders connect, learn, and exchange ideas.</span>
     </footer>
+    <script src="checklist.js"></script>
   </body>
 </html>
