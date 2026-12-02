@@ -18,11 +18,11 @@
       </a>
       <nav class="nav-links" aria-label="Page sections">
         <a href="index.html">About</a>
-        <a href="event-build-buy-fund.html">Events</a>
+        <a href="events.html">Events</a>
         <a href="profiles.html">Profiles</a>
         <a href="#contact">Contact</a>
       </nav>
-      <a class="nav-cta" href="#contact">Register</a>
+      <a class="nav-cta" href="event-build-buy-fund.html#register">Register</a>
     </header>
 
     <main id="top">
@@ -35,7 +35,7 @@
           </p>
           <div class="hero-actions" aria-label="Primary calls to action">
             <a class="button primary" href="event-build-buy-fund.html">View Upcoming Symposium</a>
-            <a class="button secondary" href="#contact">Register</a>
+            <a class="button secondary" href="event-build-buy-fund.html#register">Register</a>
           </div>
         </div>
         <aside class="event-snapshot" aria-label="Upcoming event summary">
@@ -177,148 +177,25 @@
       <section class="section archive">
         <div>
           <div class="section-kicker">Past events</div>
-          <h2>Event archive coming after the first public symposium.</h2>
+          <h2>Rolling Out AI Without Rolling the Dice</h2>
         </div>
         <p>
-          After each symposium, this section will capture the topic, panelists, discussion themes, and selected resources so invitees can revisit the key takeaways.
+          September 22, 2026 at BoyarMiller. Revisit the panel, photos, and practical next steps for AI adoption. <a href="event-ai-rollout.html">Explore the recap and checklist</a>
         </p>
       </section>
 
       <section id="contact" class="section contact">
-        <div>
-          <div class="section-kicker">January 26 registration</div>
-          <h2>Join us for Build It, Buy It, Fund It.</h2>
-          <p>
-            January 26, 2027, 3 to 5 p.m. Central, with happy hour following. Venue details to follow. Register below to receive your confirmation by email.
-          </p>
-        </div>
-        <form class="request-form" id="rsvp-form">
-          <label class="honeypot" aria-hidden="true">
-            Website
-            <input type="text" name="website" tabindex="-1" autocomplete="off" />
-          </label>
-          <label>
-            Name
-            <input type="text" name="name" placeholder="Full name" required />
-          </label>
-          <label>
-            Company
-            <input type="text" name="company" placeholder="Company or organization" />
-          </label>
-          <label>
-            Email
-            <input type="email" name="email" placeholder="Email address" required />
-          </label>
-          <label>
-            Role
-            <input type="text" name="role" placeholder="CEO, CFO, owner, senior executive..." />
-          </label>
-          <label>
-            Invited by
-            <input type="text" name="invited-by" placeholder="Member or host name" />
-          </label>
-          <label class="full">
-            Interest
-            <textarea name="interest" rows="4" placeholder="Topic interest or reason for attending"></textarea>
-          </label>
-          <button type="submit">Register</button>
-          <p class="form-status" id="rsvp-status" aria-live="polite"></p>
-        </form>
+        <div><div class="section-kicker">Contact</div><h2>Get in touch with HXE.</h2><p>Questions about the group or an upcoming symposium? Contact Bill Bradshaw.</p><a class="button secondary" href="mailto:bill@mgt-resources.com">Email Bill</a></div>
+        <div><h3>Joining the January symposium?</h3><p>Find the schedule, panel, and registration together on the event page.</p><a class="button primary" href="event-build-buy-fund.html#register">January registration</a></div>
       </section>
     </main>
 
-    <div class="modal-backdrop" id="rsvp-modal" hidden>
-      <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="rsvp-modal-title">
-        <button class="modal-close" type="button" aria-label="Close confirmation">&times;</button>
-        <p class="section-kicker">RSVP submitted</p>
-        <h2 id="rsvp-modal-title">You are registered.</h2>
-        <p>
-          A confirmation email is on its way with the event details. We are excited to see you there.
-        </p>
-      </div>
-    </div>
+
 
     <footer class="site-footer">
       <span>Houston Executive Exchange</span>
       <span>Where Houston's leaders connect, learn, and exchange ideas.</span>
     </footer>
-    <script>
-      const rsvpForm = document.querySelector("#rsvp-form");
-      const rsvpStatus = document.querySelector("#rsvp-status");
-      const rsvpModal = document.querySelector("#rsvp-modal");
-      const modalClose = document.querySelector(".modal-close");
 
-      const showModal = () => {
-        if (rsvpModal) {
-          rsvpModal.hidden = false;
-        }
-      };
-
-      const hideModal = () => {
-        if (rsvpModal) {
-          rsvpModal.hidden = true;
-        }
-      };
-
-      modalClose?.addEventListener("click", hideModal);
-      rsvpModal?.addEventListener("click", (event) => {
-        if (event.target === rsvpModal) {
-          hideModal();
-        }
-      });
-
-      if (rsvpForm) {
-        rsvpForm.addEventListener("submit", async (event) => {
-          event.preventDefault();
-
-          const formData = new FormData(rsvpForm);
-          const name = String(formData.get("name") || "").trim();
-          const email = String(formData.get("email") || "").trim();
-
-          if (!name || !email) {
-            rsvpStatus.textContent = "Please include your name and email.";
-            return;
-          }
-
-          const submitButton = rsvpForm.querySelector("button[type='submit']");
-          submitButton.disabled = true;
-          submitButton.textContent = "Submitting...";
-          rsvpStatus.textContent = "Submitting your RSVP...";
-
-          try {
-            const response = await fetch("/api/rsvp", {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-              },
-              body: JSON.stringify({
-                name,
-                email,
-                company: String(formData.get("company") || "").trim(),
-                role: String(formData.get("role") || "").trim(),
-                invitedBy: String(formData.get("invited-by") || "").trim(),
-                interest: String(formData.get("interest") || "").trim(),
-                website: String(formData.get("website") || "").trim(),
-              }),
-            });
-
-            const result = await response.json().catch(() => ({}));
-
-            if (!response.ok || !result.ok) {
-              throw new Error(result.error || "RSVP submission failed.");
-            }
-
-            rsvpForm.reset();
-            rsvpStatus.textContent = "RSVP submitted. A confirmation email has been sent.";
-            showModal();
-          } catch (error) {
-            rsvpStatus.textContent = error.message || "RSVP could not be submitted. Please try again.";
-          } finally {
-            submitButton.disabled = false;
-            submitButton.textContent = "Register";
-          }
-        });
-      }
-    </script>
   </body>
 </html>
