@@ -1,13 +1,11 @@
 const resendApiUrl = "https://api.resend.com/emails";
 
 const eventDetails = {
-  title: "Rolling Out AI Without Rolling the Dice",
-  date: "Tuesday, September 22, 2026",
-  time: "3:00 to 5:00 PM",
+  title: "Build It, Buy It, Fund It: Growing Your Business in 2027",
+  date: "Tuesday, January 26, 2027",
+  time: "3:00 to 5:00 PM Central",
   after: "Happy hour to follow",
-  location: "BoyarMiller",
-  addressLine1: "2925 Richmond Avenue, 14th Floor",
-  addressLine2: "Houston, TX 77098",
+  location: "Venue details to follow",
 };
 
 const defaultNotifyTo = ["rseifert@terictechnology.com", "bill@mgt-resources.com"];
@@ -113,9 +111,7 @@ function confirmationHtml({ name }) {
         ${eventDetails.date}<br>
         ${eventDetails.time}<br>
         ${eventDetails.after}<br>
-        ${eventDetails.location}<br>
-        ${eventDetails.addressLine1}<br>
-        ${eventDetails.addressLine2}
+        ${eventDetails.location}
       </p>
       <p style="margin:0;">Thank you,</p>
       <p style="margin:0;">Houston Executive Exchange</p>

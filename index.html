@@ -18,11 +18,11 @@
       </a>
       <nav class="nav-links" aria-label="Page sections">
         <a href="index.html">About</a>
-        <a href="event-ai-rollout.html">Events</a>
+        <a href="event-build-buy-fund.html">Events</a>
         <a href="profiles.html">Profiles</a>
         <a href="#contact">Contact</a>
       </nav>
-      <a class="nav-cta" href="#contact">Request RSVP Details</a>
+      <a class="nav-cta" href="#contact">Register</a>
     </header>
 
     <main id="top">
@@ -34,13 +34,13 @@
             Houston Executive Exchange brings educational detail and trusted relationships to help company leaders navigate quickly changing waters smoothly.
           </p>
           <div class="hero-actions" aria-label="Primary calls to action">
-            <a class="button primary" href="event-ai-rollout.html">View Upcoming Symposium</a>
-            <a class="button secondary" href="#contact">Request RSVP Details</a>
+            <a class="button primary" href="event-build-buy-fund.html">View Upcoming Symposium</a>
+            <a class="button secondary" href="#contact">Register</a>
           </div>
         </div>
         <aside class="event-snapshot" aria-label="Upcoming event summary">
           <p class="snapshot-label">Next Symposium</p>
-          <h2>Rolling Out AI Without Rolling the Dice</h2>
+          <h2>Build It, Buy It, Fund It</h2>
           <dl>
             <div>
               <dt>Audience</dt>
@@ -48,11 +48,11 @@
             </div>
             <div>
               <dt>Format</dt>
-              <dd>3 to 5 p.m. facilitated panel</dd>
+              <dd>January 26, 2027, 3 to 5 p.m. Central; happy hour following</dd>
             </div>
             <div>
               <dt>RSVP</dt>
-              <dd>Invite-only, with RSVP link when opened</dd>
+              <dd>Registration open. Venue details to follow.</dd>
             </div>
           </dl>
         </aside>
@@ -86,31 +86,29 @@
         <div class="section-heading">
           <div>
             <div class="section-kicker">Upcoming symposium</div>
-            <h2>Rolling Out AI Without Rolling the Dice</h2>
+            <h2>Build It, Buy It, Fund It</h2>
           </div>
-          <a class="button secondary dark" href="event-ai-rollout.html">View Event Details</a>
+          <a class="button secondary dark" href="event-build-buy-fund.html">View Event Details</a>
         </div>
         <div class="event-layout">
           <article class="event-detail">
-            <p class="event-status">September 2026 date to be confirmed</p>
-            <h3>Practical adoption, smart rollout, and safe execution for real businesses.</h3>
+            <p class="event-status">January 26, 2027 | 3 to 5 p.m. Central | Happy hour following</p>
+            <h3>Growing your business in 2027.</h3>
             <p>
-              This session helps business owners and leadership teams move past the AI noise and understand how to roll it out inside their companies in a way that creates value, protects the business, and gets adopted by the team.
+              Explore when to build organically, when to acquire, and how to fund a plan that holds together. Venue details to follow.
             </p>
             <ul class="event-points">
-              <li>Why AI rollout is harder than buying licenses.</li>
-              <li>Where AI is creating real value inside companies.</li>
-              <li>How to pilot AI without wasting money.</li>
-              <li>What can go wrong around security, data, legal, and employee use.</li>
-              <li>How to move from people playing with AI to real workflow adoption.</li>
+              <li>Build a sales plan with clear ownership and accountability.</li>
+              <li>Evaluate acquisitions and plan for integration.</li>
+              <li>Match your growth plans with the right capital.</li>
             </ul>
           </article>
           <aside class="event-card">
             <h3>Panel Direction</h3>
             <div class="presenter-list">
-              <p><strong>Ryan / Teric</strong><span>Adoption, use cases, rollout strategy, workflow fit, and ROI.</span></p>
-              <p><strong>Bryan Gregory / Aldridge</strong><span>IT, cybersecurity, Microsoft Copilot, permissions, data access, and governance.</span></p>
-              <p><strong>Andrew Pearce / BoyarMiller</strong><span>Legal risk, AI policy, vendor terms, confidential data, and liability.</span></p>
+              <p><strong>Bryan Leisinger / Management Resources</strong><span>Organic growth, sales teams, process, and accountability.</span></p>
+              <p><strong>Mark Vance / Statesman</strong><span>Acquisitions, due diligence, and integration.</span></p>
+              <p><strong>Bethany Borcherding / Amegy Bank</strong><span>Capital, working capital, leverage, and underwriting.</span></p>
               <p><strong>Bill Bradshaw</strong><span>Facilitator, keeping the discussion tied to business-owner decisions.</span></p>
             </div>
           </aside>
@@ -188,10 +186,10 @@
 
       <section id="contact" class="section contact">
         <div>
-          <div class="section-kicker">RSVP interest</div>
-          <h2>Attendance is typically by invitation.</h2>
+          <div class="section-kicker">January 26 registration</div>
+          <h2>Join us for Build It, Buy It, Fund It.</h2>
           <p>
-            If you were invited by a host or member, use this section to request RSVP details for the next symposium. Some programs may open limited registration depending on venue and topic.
+            January 26, 2027, 3 to 5 p.m. Central, with happy hour following. Venue details to follow. Register below to receive your confirmation by email.
           </p>
         </div>
         <form class="request-form" id="rsvp-form">
@@ -223,7 +221,7 @@
             Interest
             <textarea name="interest" rows="4" placeholder="Topic interest or reason for attending"></textarea>
           </label>
-          <button type="submit">Submit RSVP Interest</button>
+          <button type="submit">Register</button>
           <p class="form-status" id="rsvp-status" aria-live="polite"></p>
         </form>
       </section>
@@ -317,7 +315,7 @@
             rsvpStatus.textContent = error.message || "RSVP could not be submitted. Please try again.";
           } finally {
             submitButton.disabled = false;
-            submitButton.textContent = "Submit RSVP Interest";
+            submitButton.textContent = "Register";
           }
         });
       }
