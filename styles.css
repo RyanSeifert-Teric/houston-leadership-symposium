@@ -1263,7 +1263,9 @@ dd {
 .panel-card-link:focus-visible { outline: 3px solid var(--brass); outline-offset: 4px; }
 .events-page-heading { padding: 24px 5%; background: #fff; border-bottom: 1px solid var(--line); }
 .events-page-heading h1 { font-size: 28px; margin: 0; }
-.next-event-hero { padding: 32px 5% 48px; background: #e7f2fa; }
+.next-event-hero { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; gap: 44px; padding: 32px 5% 48px; background: #e7f2fa; }
+.next-event-image { display: block; width: 100%; height: auto; }
+.panel-label { margin: 24px 0 0; padding-top: 20px; border-top: 1px solid var(--line); font-size: 18px; }
 .next-event-copy { max-width: 700px; padding: 24px 0; }
 .next-event-copy h2 { font-size: 64px; line-height: 1.05; margin: 14px 0 20px; letter-spacing: 0; font-family: Georgia, serif; }
 .next-event-copy p { max-width: 620px; }
@@ -1284,7 +1286,7 @@ dd {
 .past-event-body h2 { font-size: 42px; margin: 12px 0 0; }
 .past-event-body > a > img { display: block; width: 100%; height: auto; }
 @media(max-width: 900px) {
-  .next-event-hero { padding: 28px 20px; }
+  .next-event-hero { grid-template-columns: 1fr; gap: 24px; padding: 28px 20px; }
   .next-event-copy { padding: 12px 0; }
   .next-event-copy h2 { font-size: 48px; }
   .past-event-presenters { grid-template-columns: repeat(2,minmax(0,1fr)); }
